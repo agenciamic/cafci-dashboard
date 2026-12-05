@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>Quiron AM — PM Dashboard · 04/12/2026</title>
+<title>Quiron AM — PM Dashboard · 05/12/2026</title>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f0efe8;color:#1a1a18;font-size:13px;line-height:1.5}
@@ -60,19 +60,19 @@ footer{text-align:center;font-size:10px;color:#b4b2a9;margin-top:1.5rem}
     <div class="logo">Q</div>
     <div><div class="brand-name">Quiron Asset Management</div><div class="brand-sub">Portfolio Manager Dashboard</div></div>
   </div>
-  <div class="dbadge">04/12/2026</div>
+  <div class="dbadge">05/12/2026</div>
 </div>
 </header>
 
-<div class="alert" id="aum-alert" style="display:none;background:#eaf3de;border:1px solid #c0dd97;color:#27500a">
-  ✓ <b>AUM creció 1.2%</b> respecto al día anterior ($421K más).
+<div class="alert" id="aum-alert" style="display:none;background:#fcebeb;border:1px solid #f09595;color:#791f1f">
+  ⚠ <b>AUM cayó 2.0%</b> respecto al día anterior ($-689K menos).
 </div>
 
 <div class="kpis">
-  <div class="kpi kup">
+  <div class="kpi kdown">
     <div class="kl">AUM total hoy</div>
-    <div class="kv">$34.7M</div>
-    <div class="ks">vs $34.3M ayer (+1.2%)</div>
+    <div class="kv">$34.0M</div>
+    <div class="ks">vs $34.7M ayer (-2.0%)</div>
   </div>
   <div class="kpi">
     <div class="kl">Fondos activos</div>
@@ -82,12 +82,12 @@ footer{text-align:center;font-size:10px;color:#b4b2a9;margin-top:1.5rem}
   <div class="kpi kup">
     <div class="kl">Mejor fondo (año)</div>
     <div class="kv" style="font-size:13px">Quiron PYMEs</div>
-    <div class="ks">+31.59% · pctil 98°</div>
+    <div class="ks">+31.68% · pctil 98°</div>
   </div>
   <div class="kpi kdown">
     <div class="kl">Más rezagado (año)</div>
     <div class="kv" style="font-size:13px">Quiron Renta Mixta</div>
-    <div class="ks">-23.61% · pctil 52°</div>
+    <div class="ks">-22.59% · pctil 47°</div>
   </div>
 </div>
 
@@ -135,50 +135,46 @@ footer{text-align:center;font-size:10px;color:#b4b2a9;margin-top:1.5rem}
 <div class="concl">
   <div class="concl-title">Conclusiones del día — Alertas y oportunidades</div>
   <div class="bullet">
+  <div class="bicon b-warn">~</div>
+  <div style="flex:1"><b>Leve caída de AUM:</b> -2.0% respecto al día anterior. Monitorear si la tendencia se repite mañana.</div>
+</div>
+<div class="bullet">
   <div class="bicon b-alert">!</div>
-  <div style="flex:1"><b>Quiron Latam en U$S en terreno negativo:</b> acumula -9.96% en el año (pctil 4° de su categoría). Evaluar si la estrategia justifica mantenerlo o si conviene una revisión del posicionamiento.</div>
+  <div style="flex:1"><b>Quiron Latam en U$S en terreno negativo:</b> acumula -9.31% en el año (pctil 3° de su categoría). Evaluar si la estrategia justifica mantenerlo o si conviene una revisión del posicionamiento.</div>
 </div>
 <div class="bullet">
   <div class="bicon b-alert">!</div>
-  <div style="flex:1"><b>Quiron Renta Mixta en terreno negativo:</b> acumula -23.61% en el año (pctil 52° de su categoría). Evaluar si la estrategia justifica mantenerlo o si conviene una revisión del posicionamiento.</div>
+  <div style="flex:1"><b>Quiron Renta Mixta en terreno negativo:</b> acumula -22.59% en el año (pctil 47° de su categoría). Evaluar si la estrategia justifica mantenerlo o si conviene una revisión del posicionamiento.</div>
 </div>
 <div class="bullet">
   <div class="bicon b-warn">~</div>
-  <div style="flex:1"><b>Quiron Agro Pymes muy por debajo de la mediana:</b> rinde +20.38% en el año vs mediana de categoría +24.54% (diferencia -4.16pp, pctil 12°). Posible punto de fricción con inversores institucionales que comparen contra benchmark.</div>
+  <div style="flex:1"><b>Quiron Agro Pymes muy por debajo de la mediana:</b> rinde +20.40% en el año vs mediana de categoría +24.78% (diferencia -4.38pp, pctil 11°). Posible punto de fricción con inversores institucionales que comparen contra benchmark.</div>
 </div>
 <div class="bullet">
   <div class="bicon b-warn">~</div>
-  <div style="flex:1"><b>Quiron Fixed Income muy por debajo de la mediana:</b> rinde +10.34% en el año vs mediana de categoría +25.95% (diferencia -15.61pp, pctil 12°). Posible punto de fricción con inversores institucionales que comparen contra benchmark.</div>
+  <div style="flex:1"><b>Quiron Fixed Income muy por debajo de la mediana:</b> rinde +10.40% en el año vs mediana de categoría +26.44% (diferencia -16.04pp, pctil 11°). Posible punto de fricción con inversores institucionales que comparen contra benchmark.</div>
 </div>
 <div class="bullet">
   <div class="bicon b-warn">~</div>
-  <div style="flex:1"><b>Quiron Money Market muy por debajo de la mediana:</b> rinde +18.02% en el año vs mediana de categoría +20.71% (diferencia -2.70pp, pctil 12°). Posible punto de fricción con inversores institucionales que comparen contra benchmark.</div>
+  <div style="flex:1"><b>Quiron Money Market muy por debajo de la mediana:</b> rinde +18.06% en el año vs mediana de categoría +20.79% (diferencia -2.73pp, pctil 12°). Posible punto de fricción con inversores institucionales que comparen contra benchmark.</div>
 </div>
 <div class="bullet">
   <div class="bicon b-warn">~</div>
-  <div style="flex:1"><b>Quiron Pymes Capital Plus muy por debajo de la mediana:</b> rinde +8.51% en el año vs mediana de categoría +24.54% (diferencia -16.03pp, pctil 3°). Posible punto de fricción con inversores institucionales que comparen contra benchmark.</div>
+  <div style="flex:1"><b>Quiron Pymes Capital Plus muy por debajo de la mediana:</b> rinde +8.43% en el año vs mediana de categoría +24.78% (diferencia -16.35pp, pctil 4°). Posible punto de fricción con inversores institucionales que comparen contra benchmark.</div>
 </div>
 <div class="bullet">
   <div class="bicon b-opp">+</div>
   <div style="flex:1"><b>Oportunidad comercial — Quiron PYMEs:</b> rendimiento en el año en el pctil 98° de su categoría pero ocupa el puesto 56°/67 por AUM. El track record justifica una campaña activa de captación.</div>
 </div>
-<div class="bullet">
-  <div class="bicon b-opp">+</div>
-  <div style="flex:1"><b>Recuperación en curso — Quiron Agro Pymes:</b> pctil 97° en el mes pero pctil 12° en el año. Si la tendencia reciente se sostiene, hay una historia de recuperación que comunicar a inversores actuales antes de que rescaten.</div>
-</div>
-<div class="bullet">
-  <div class="bicon b-opp">+</div>
-  <div style="flex:1"><b>Recuperación en curso — Quiron Fixed Income:</b> pctil 85° en el mes pero pctil 12° en el año. Si la tendencia reciente se sostiene, hay una historia de recuperación que comunicar a inversores actuales antes de que rescaten.</div>
-</div>
 
 </div>
-<footer>Quiron Asset Management · Dashboard interno · 04/12/2026 · CAFCI · Tipo de cambio MEP: $1,662 ARS/USD (fuente: DolarApi.com) · Valores sujetos a revisión</footer>
+<footer>Quiron Asset Management · Dashboard interno · 05/12/2026 · CAFCI · Tipo de cambio MEP: $1,659 ARS/USD (fuente: DolarApi.com) · Valores sujetos a revisión</footer>
 </div>
 
 <script>
 const DPR=window.devicePixelRatio||1;
-const FUNDS=[{"n": "Quiron Agro Pymes", "tipo": "PyMEs", "mon": "ARS", "aum": 513, "color": "#3266ad", "aum_pct": 6, "dia": 0.019, "mes": 0.322, "anio": 20.384, "doce": 22.33, "b_dia": 0.052, "b_mes": 0.179, "b_anio": 24.539, "b_doce": 27.131, "pct_dia": 24, "pct_mes": 97, "pct_anio": 12, "pct_doce": 12, "rank_dia": 48, "rank_mes": 2, "rank_anio": 52, "rank_doce": 52, "n_dia": 63, "n_mes": 62, "n_anio": 59, "n_doce": 59, "aum_rank": 59, "aum_n": 67}, {"n": "Quiron Fixed Income", "tipo": "Renta Fija", "mon": "ARS", "aum": 3299, "color": "#1d9e75", "aum_pct": 36, "dia": 0.099, "mes": 0.297, "anio": 10.335, "doce": 12.235, "b_dia": 0.013, "b_mes": 0.018, "b_anio": 25.948, "b_doce": 27.916, "pct_dia": 83, "pct_mes": 85, "pct_anio": 12, "pct_doce": 13, "rank_dia": 71, "rank_mes": 62, "rank_anio": 308, "rank_doce": 300, "n_dia": 407, "n_mes": 407, "n_anio": 349, "n_doce": 346, "aum_rank": 321, "aum_n": 432}, {"n": "Quiron Latam en U$S", "tipo": "Renta Fija", "mon": "USD", "aum": 9180, "color": "#d85a30", "aum_pct": 100, "dia": 0.33, "mes": -0.381, "anio": -9.955, "doce": -8.826, "b_dia": 0.024, "b_mes": 0.012, "b_anio": 2.034, "b_doce": 2.537, "pct_dia": 88, "pct_mes": 7, "pct_anio": 4, "pct_doce": 4, "rank_dia": 17, "rank_mes": 128, "rank_anio": 109, "rank_doce": 106, "n_dia": 137, "n_mes": 137, "n_anio": 114, "n_doce": 110, "aum_rank": 99, "aum_n": 200}, {"n": "Quiron Money Market", "tipo": "Mercado de Dinero", "mon": "ARS", "aum": 7640, "color": "#639922", "aum_pct": 83, "dia": 0.041, "mes": 0.118, "anio": 18.016, "doce": 19.502, "b_dia": 0.055, "b_mes": 0.161, "b_anio": 20.713, "b_doce": 22.563, "pct_dia": 8, "pct_mes": 8, "pct_anio": 12, "pct_doce": 11, "rank_dia": 57, "rank_mes": 57, "rank_anio": 49, "rank_doce": 49, "n_dia": 62, "n_mes": 62, "n_anio": 56, "n_doce": 55, "aum_rank": 57, "aum_n": 67}, {"n": "Quiron Money Market USD", "tipo": "Mercado de Dinero", "mon": "USD", "aum": 2479, "color": "#7f77dd", "aum_pct": 27, "dia": 0.001, "mes": 0.004, "anio": null, "doce": null, "b_dia": 0.002, "b_mes": 0.006, "b_anio": 0.816, "b_doce": 0.905, "pct_dia": 5, "pct_mes": 14, "pct_anio": null, "pct_doce": null, "rank_dia": 28, "rank_mes": 30, "rank_anio": null, "rank_doce": null, "n_dia": 37, "n_mes": 36, "n_anio": 25, "n_doce": 25, "aum_rank": 35, "aum_n": 41}, {"n": "Quiron PYMEs", "tipo": "PyMEs", "mon": "ARS", "aum": 1365, "color": "#e8a838", "aum_pct": 15, "dia": 0.072, "mes": 0.152, "anio": 31.593, "doce": 35.574, "b_dia": 0.052, "b_mes": 0.179, "b_anio": 24.539, "b_doce": 27.131, "pct_dia": 81, "pct_mes": 34, "pct_anio": 98, "pct_doce": 98, "rank_dia": 12, "rank_mes": 41, "rank_anio": 1, "rank_doce": 1, "n_dia": 63, "n_mes": 62, "n_anio": 59, "n_doce": 59, "aum_rank": 56, "aum_n": 67}, {"n": "Quiron Pesos Estrategia", "tipo": "Renta Fija", "mon": "ARS", "aum": 2460, "color": "#5c9bd1", "aum_pct": 27, "dia": 0.0, "mes": 0.027, "anio": null, "doce": null, "b_dia": 0.013, "b_mes": 0.018, "b_anio": 25.948, "b_doce": 27.916, "pct_dia": 42, "pct_mes": 52, "pct_anio": null, "pct_doce": null, "rank_dia": 228, "rank_mes": 197, "rank_anio": null, "rank_doce": null, "n_dia": 407, "n_mes": 407, "n_anio": 349, "n_doce": 346, "aum_rank": 338, "aum_n": 432}, {"n": "Quiron Plus", "tipo": "Renta Fija", "mon": "ARS", "aum": 3061, "color": "#d4537e", "aum_pct": 33, "dia": 0.255, "mes": 0.495, "anio": null, "doce": null, "b_dia": 0.013, "b_mes": 0.018, "b_anio": 25.948, "b_doce": 27.916, "pct_dia": 97, "pct_mes": 94, "pct_anio": null, "pct_doce": null, "rank_dia": 12, "rank_mes": 24, "rank_anio": null, "rank_doce": null, "n_dia": 407, "n_mes": 407, "n_anio": 349, "n_doce": 346, "aum_rank": 326, "aum_n": 432}, {"n": "Quiron Pymes Capital Plus", "tipo": "PyMEs", "mon": "ARS", "aum": 13, "color": "#b4b2a9", "aum_pct": 0, "dia": -0.014, "mes": -0.042, "anio": 8.507, "doce": 9.435, "b_dia": 0.052, "b_mes": 0.179, "b_anio": 24.539, "b_doce": 27.131, "pct_dia": 10, "pct_mes": 6, "pct_anio": 3, "pct_doce": 3, "rank_dia": 57, "rank_mes": 58, "rank_anio": 57, "rank_doce": 57, "n_dia": 63, "n_mes": 62, "n_anio": 59, "n_doce": 59, "aum_rank": 61, "aum_n": 67}, {"n": "Quiron Renta Mixta", "tipo": "Renta Variable", "mon": "ARS", "aum": 379, "color": "#888780", "aum_pct": 4, "dia": -2.75, "mes": -3.568, "anio": -23.61, "doce": -24.817, "b_dia": -2.674, "b_mes": -4.853, "b_anio": -24.003, "b_doce": -25.16, "pct_dia": 34, "pct_mes": 76, "pct_anio": 52, "pct_doce": 53, "rank_dia": 46, "rank_mes": 17, "rank_anio": 29, "rank_doce": 29, "n_dia": 70, "n_mes": 70, "n_anio": 61, "n_doce": 62, "aum_rank": 66, "aum_n": 73}, {"n": "Quiron Savings", "tipo": "Renta Fija", "mon": "ARS", "aum": 4344, "color": "#3266ad", "aum_pct": 47, "dia": 0.048, "mes": 0.09, "anio": 27.564, "doce": 29.807, "b_dia": 0.013, "b_mes": 0.018, "b_anio": 25.948, "b_doce": 27.916, "pct_dia": 61, "pct_mes": 62, "pct_anio": 61, "pct_doce": 60, "rank_dia": 159, "rank_mes": 155, "rank_anio": 136, "rank_doce": 138, "n_dia": 407, "n_mes": 407, "n_anio": 349, "n_doce": 346, "aum_rank": 307, "aum_n": 432}];
-const TOTAL_AUM=34733130847;
+const FUNDS=[{"n": "Quiron Agro Pymes", "tipo": "PyMEs", "mon": "ARS", "aum": 513, "color": "#3266ad", "aum_pct": 6, "dia": 0.017, "mes": 0.338, "anio": 20.403, "doce": 22.291, "b_dia": 0.098, "b_mes": 0.273, "b_anio": 24.779, "b_doce": 27.343, "pct_dia": 8, "pct_mes": 68, "pct_anio": 11, "pct_doce": 11, "rank_dia": 55, "rank_mes": 19, "rank_anio": 50, "rank_doce": 50, "n_dia": 60, "n_mes": 59, "n_anio": 56, "n_doce": 56, "aum_rank": 59, "aum_n": 67}, {"n": "Quiron Fixed Income", "tipo": "Renta Fija", "mon": "ARS", "aum": 3302, "color": "#1d9e75", "aum_pct": 36, "dia": 0.061, "mes": 0.358, "anio": 10.402, "doce": 12.538, "b_dia": 0.332, "b_mes": 0.349, "b_anio": 26.44, "b_doce": 28.681, "pct_dia": 12, "pct_mes": 52, "pct_anio": 11, "pct_doce": 13, "rank_dia": 341, "rank_mes": 186, "rank_anio": 295, "rank_doce": 287, "n_dia": 388, "n_mes": 388, "n_anio": 333, "n_doce": 329, "aum_rank": 321, "aum_n": 432}, {"n": "Quiron Latam en U$S", "tipo": "Renta Fija", "mon": "USD", "aum": 9229, "color": "#d85a30", "aum_pct": 100, "dia": 0.71, "mes": 0.326, "anio": -9.315, "doce": -8.053, "b_dia": 0.084, "b_mes": 0.154, "b_anio": 2.242, "b_doce": 2.612, "pct_dia": 81, "pct_mes": 69, "pct_anio": 3, "pct_doce": 4, "rank_dia": 25, "rank_mes": 41, "rank_anio": 109, "rank_doce": 105, "n_dia": 134, "n_mes": 134, "n_anio": 112, "n_doce": 109, "aum_rank": 99, "aum_n": 200}, {"n": "Quiron Money Market", "tipo": "Mercado de Dinero", "mon": "ARS", "aum": 6852, "color": "#639922", "aum_pct": 74, "dia": 0.042, "mes": 0.159, "anio": 18.059, "doce": 19.475, "b_dia": 0.055, "b_mes": 0.217, "b_anio": 20.785, "b_doce": 22.568, "pct_dia": 8, "pct_mes": 8, "pct_anio": 12, "pct_doce": 11, "rank_dia": 57, "rank_mes": 57, "rank_anio": 49, "rank_doce": 49, "n_dia": 62, "n_mes": 62, "n_anio": 56, "n_doce": 55, "aum_rank": 58, "aum_n": 67}, {"n": "Quiron Money Market USD", "tipo": "Mercado de Dinero", "mon": "USD", "aum": 2476, "color": "#7f77dd", "aum_pct": 27, "dia": 0.001, "mes": 0.004, "anio": null, "doce": null, "b_dia": 0.002, "b_mes": 0.008, "b_anio": 0.82, "b_doce": 0.906, "pct_dia": 11, "pct_mes": 3, "pct_anio": null, "pct_doce": null, "rank_dia": 29, "rank_mes": 33, "rank_anio": null, "rank_doce": null, "n_dia": 37, "n_mes": 36, "n_anio": 25, "n_doce": 25, "aum_rank": 35, "aum_n": 41}, {"n": "Quiron PYMEs", "tipo": "PyMEs", "mon": "ARS", "aum": 1366, "color": "#e8a838", "aum_pct": 15, "dia": 0.07, "mes": 0.222, "anio": 31.684, "doce": 35.51, "b_dia": 0.098, "b_mes": 0.273, "b_anio": 24.779, "b_doce": 27.343, "pct_dia": 23, "pct_mes": 22, "pct_anio": 98, "pct_doce": 98, "rank_dia": 46, "rank_mes": 46, "rank_anio": 1, "rank_doce": 1, "n_dia": 60, "n_mes": 59, "n_anio": 56, "n_doce": 56, "aum_rank": 56, "aum_n": 67}, {"n": "Quiron Pesos Estrategia", "tipo": "Renta Fija", "mon": "ARS", "aum": 2470, "color": "#5c9bd1", "aum_pct": 27, "dia": 0.39, "mes": 0.417, "anio": null, "doce": null, "b_dia": 0.332, "b_mes": 0.349, "b_anio": 26.44, "b_doce": 28.681, "pct_dia": 64, "pct_mes": 60, "pct_anio": null, "pct_doce": null, "rank_dia": 138, "rank_mes": 154, "rank_anio": null, "rank_doce": null, "n_dia": 388, "n_mes": 388, "n_anio": 333, "n_doce": 329, "aum_rank": 339, "aum_n": 432}, {"n": "Quiron Plus", "tipo": "Renta Fija", "mon": "ARS", "aum": 3073, "color": "#d4537e", "aum_pct": 33, "dia": 0.393, "mes": 0.889, "anio": null, "doce": null, "b_dia": 0.332, "b_mes": 0.349, "b_anio": 26.44, "b_doce": 28.681, "pct_dia": 65, "pct_mes": 94, "pct_anio": null, "pct_doce": null, "rank_dia": 135, "rank_mes": 24, "rank_anio": null, "rank_doce": null, "n_dia": 388, "n_mes": 388, "n_anio": 333, "n_doce": 329, "aum_rank": 326, "aum_n": 432}, {"n": "Quiron Pymes Capital Plus", "tipo": "PyMEs", "mon": "ARS", "aum": 13, "color": "#b4b2a9", "aum_pct": 0, "dia": -0.071, "mes": -0.113, "anio": 8.43, "doce": 9.451, "b_dia": 0.098, "b_mes": 0.273, "b_anio": 24.779, "b_doce": 27.343, "pct_dia": 0, "pct_mes": 0, "pct_anio": 4, "pct_doce": 4, "rank_dia": 60, "rank_mes": 59, "rank_anio": 54, "rank_doce": 54, "n_dia": 60, "n_mes": 59, "n_anio": 56, "n_doce": 56, "aum_rank": 61, "aum_n": 67}, {"n": "Quiron Renta Mixta", "tipo": "Renta Variable", "mon": "ARS", "aum": 384, "color": "#888780", "aum_pct": 4, "dia": 1.336, "mes": -2.279, "anio": -22.589, "doce": -23.292, "b_dia": 1.993, "b_mes": -2.782, "b_anio": -22.495, "b_doce": -23.247, "pct_dia": 34, "pct_mes": 72, "pct_anio": 47, "pct_doce": 47, "rank_dia": 44, "rank_mes": 19, "rank_anio": 31, "rank_doce": 31, "n_dia": 67, "n_mes": 67, "n_anio": 58, "n_doce": 59, "aum_rank": 66, "aum_n": 73}, {"n": "Quiron Savings", "tipo": "Renta Fija", "mon": "ARS", "aum": 4347, "color": "#3266ad", "aum_pct": 47, "dia": 0.157, "mes": 0.247, "anio": 27.764, "doce": 29.94, "b_dia": 0.332, "b_mes": 0.349, "b_anio": 26.44, "b_doce": 28.681, "pct_dia": 23, "pct_mes": 26, "pct_anio": 59, "pct_doce": 57, "rank_dia": 297, "rank_mes": 286, "rank_anio": 137, "rank_doce": 140, "n_dia": 388, "n_mes": 388, "n_anio": 333, "n_doce": 329, "aum_rank": 307, "aum_n": 432}];
+const TOTAL_AUM=34023461939;
 const PK={dia:['dia','b_dia','pct_dia','rank_dia','n_dia'],mes:['mes','b_mes','pct_mes','rank_mes','n_mes'],anio:['anio','b_anio','pct_anio','rank_anio','n_anio'],doce:['doce','b_doce','pct_doce','rank_doce','n_doce']};
 let hmP='dia',dP='dia';
 
