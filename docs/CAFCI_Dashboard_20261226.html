@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CAFCI Dashboard — 26/12/2026</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f5f5f3;color:#1a1a18;font-size:13px;line-height:1.5}
+.page{max-width:900px;margin:0 auto;padding:1.25rem 1rem 3rem}
+header{margin-bottom:1.25rem;border-bottom:1px solid #d3d1c7;padding-bottom:.875rem}
+header h1{font-size:17px;font-weight:500}
+header p{font-size:11px;color:#888780;margin-top:3px}
+.card{background:#fff;border:1px solid #d3d1c7;border-radius:10px;padding:1rem;margin-bottom:1rem}
+.ct{font-size:13px;font-weight:500;margin-bottom:.875rem}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1rem}
+.m{background:#f5f5f3;border-radius:7px;padding:.75rem}
+.ml{font-size:10px;color:#888780;margin-bottom:3px}
+.mv{font-size:18px;font-weight:500}
+.ms{font-size:10px;color:#b4b2a9;margin-top:1px}
+.tabs{display:flex;gap:2px;border-bottom:1px solid #d3d1c7;margin-bottom:1rem}
+.tab{padding:5px 13px;font-size:11px;cursor:pointer;border:none;background:none;color:#888780;border-bottom:2px solid transparent;margin-bottom:-1px}
+.tab.on{color:#1a1a18;border-bottom-color:#1a1a18;font-weight:500}
+.panel{display:none}.panel.on{display:block}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:.875rem}
+.chip{padding:5px 12px;font-size:11px;border:1px solid #b4b2a9;border-radius:20px;background:none;color:#888780;cursor:pointer}
+.chip.on{background:#1a1a18;color:#fff;border-color:#1a1a18}
+.pbtns{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:1rem}
+.pbtn{padding:4px 11px;font-size:11px;border:1px solid #d3d1c7;border-radius:6px;background:none;color:#888780;cursor:pointer}
+.pbtn.on{background:#3266ad;color:#fff;border-color:#3266ad}
+.warn{background:#faeeda;color:#854f0b;border-radius:7px;padding:6px 10px;font-size:11px;margin-bottom:10px;display:none}
+.rl{font-size:13px;font-weight:500;margin-bottom:2px}
+.rs{font-size:11px;color:#888780;margin-bottom:12px}
+.note{font-size:10px;color:#b4b2a9;margin-top:8px}
+canvas{display:block;width:100%}
+footer{text-align:center;font-size:10px;color:#b4b2a9;margin-top:1.5rem}
+@media(max-width:600px){.metrics{grid-template-columns:1fr 1fr}}
+</style></head><body>
+<div class="page">
+<header>
+  <h1>CAFCI — Planilla Diaria de Fondos Comunes de Inversión</h1>
+  <p>26/12/2026 &nbsp;·&nbsp; Fuente: Cámara Argentina de FCI &nbsp;·&nbsp; Valores sujetos a revisión</p>
+</header>
+
+<div class="card">
+  <div class="ct">Patrimonio del mercado</div>
+  <div class="tabs">
+    <button class="tab on" onclick="pt('p-top15',this)">Top 15 fondos</button>
+    <button class="tab" onclick="pt('p-tipo',this)">Por tipo</button>
+    <button class="tab" onclick="pt('p-ger',this)">Por soc. gerente</button>
+  </div>
+  <div id="p-top15" class="panel on">
+    <div class="metrics">
+      <div class="m"><div class="ml">Patrimonio total</div><div class="mv">$128.52B</div><div class="ms">ARS</div></div>
+      <div class="m"><div class="ml">Fondos únicos</div><div class="mv">1,384</div><div class="ms">sin contar clases</div></div>
+      <div class="m"><div class="ml">Top 15 concentran</div><div class="mv">45.4%</div><div class="ms">del total</div></div>
+    </div>
+    <canvas id="c-top15"></canvas>
+  </div>
+  <div id="p-tipo" class="panel">
+    <canvas id="c-tipo"></canvas>
+  </div>
+  <div id="p-ger" class="panel">
+    <canvas id="c-ger"></canvas>
+  </div>
+</div>
+
+<div class="card">
+  <div class="ct">Rendimientos — Top 15 por clase de fondo</div>
+  <div class="chips" id="tipo-chips"></div>
+  <div class="pbtns">
+    <button class="pbtn" onclick="sp('dia')">Hoy</button>
+    <button class="pbtn on" onclick="sp('mes')">Mes (vs 31/3)</button>
+    <button class="pbtn" onclick="sp('anio')">Año (vs dic)</button>
+    <button class="pbtn" onclick="sp('doce')">12 meses</button>
+  </div>
+  <div id="warn" class="warn"></div>
+  <div class="rl" id="rl"></div>
+  <div class="rs" id="rs"></div>
+  <div id="rendWrap" style="position:relative;width:100%;height:240px"><canvas id="c-rend"></canvas></div>
+  <div class="note">Rendimiento ponderado por patrimonio. Fondos con AUM &gt; $1.000M.</div>
+</div>
+
+<footer>Generado automáticamente · CAFCI · 26/12/2026 · Tipo de cambio MEP utilizado: $1,929 ARS/USD (fuente: DolarApi.com)</footer>
+</div>
+
+<script>
+const DPR=window.devicePixelRatio||1;
+function sc(id,h){const c=document.getElementById(id);const w=c.parentElement.clientWidth-2;
+c.style.width=w+'px';c.style.height=h+'px';c.width=w*DPR;c.height=h*DPR;
+const ctx=c.getContext('2d');ctx.scale(DPR,DPR);return{ctx,w,h};}
+function fmt(v){if(v>=1e12)return'$'+(v/1e12).toFixed(2)+'B';if(v>=1e9)return'$'+(v/1e9).toFixed(1)+'M';return'$'+(v/1e6).toFixed(0)+'K';}
+function rr(ctx,x,y,w,h,r){ctx.beginPath();ctx.moveTo(x+r,y);ctx.lineTo(x+w-r,y);
+ctx.quadraticCurveTo(x+w,y,x+w,y+r);ctx.lineTo(x+w,y+h-r);ctx.quadraticCurveTo(x+w,y+h,x+w-r,y+h);
+ctx.lineTo(x+r,y+h);ctx.quadraticCurveTo(x,y+h,x,y+h-r);ctx.lineTo(x,y+r);ctx.quadraticCurveTo(x,y,x+r,y);ctx.closePath();}
+function hbar(id,labels,values,colors,xLbl){
+const rows=labels.length;const rH=36;const pL=160,pR=20,pT=16,pB=28;
+const H=rows*rH+pT+pB;const{ctx,w}=sc(id,H);const cW=w-pL-pR;
+const maxV=Math.max(...values.map(Math.abs))*1.15||1;
+const hasNeg=values.some(v=>v<0);const zero=hasNeg?pL+cW*(Math.abs(Math.min(...values))/maxV*0.5):pL;
+ctx.strokeStyle='#d3d1c7';ctx.lineWidth=0.5;ctx.beginPath();ctx.moveTo(zero,pT);ctx.lineTo(zero,pT+rows*rH);ctx.stroke();
+ctx.fillStyle='#b4b2a9';ctx.font='10px -apple-system,sans-serif';ctx.textAlign='center';
+for(let i=0;i<=4;i++){const x=pL+(cW*i/4);const val=(maxV*(i/4)*(hasNeg?2:1))-(hasNeg?maxV:0);
+ctx.fillText(val.toFixed(val<1&&val>-1?2:1)+'%',x,pT+rows*rH+14);}
+ctx.fillStyle='#888780';ctx.font='10px -apple-system,sans-serif';ctx.textAlign='center';
+ctx.fillText(xLbl,pL+cW/2,H-4);
+labels.forEach((lbl,i)=>{const y=pT+i*rH;const bh=rH*0.55;const by=y+(rH-bh)/2;
+const v=values[i];const bw=Math.abs(v)/maxV*cW*(hasNeg?0.5:1);const bx=v>=0?zero:zero-bw;
+ctx.fillStyle=colors[i]||'#3266ad';rr(ctx,bx,by,Math.max(bw,2),bh,3);ctx.fill();
+ctx.fillStyle='#1a1a18';ctx.font='11px -apple-system,sans-serif';
+ctx.textAlign=v>=0?'left':'right';ctx.fillText(typeof v==='number'&&v>=1e9?fmt(v):v.toFixed(2)+'%',v>=0?zero+bw+4:zero-bw-4,by+bh*0.68);
+ctx.fillStyle='#1a1a18';ctx.font='11px -apple-system,sans-serif';ctx.textAlign='right';
+ctx.fillText((lbl.length>22?lbl.slice(0,21)+'…':lbl),pL-8,by+bh*0.68);});}
+
+const TOP15L=["Mercado Fondo", "Fima Premium", "Super Ahorro $", "Fima Premium Dólares", "FBA Money Market Pesos", "Superfondo Ahorro en Dólares", "Pionero Pesos Plus", "Pellegrini Renta Pesos", "Alpha Pesos", "IAM Retorno Dólares", "1822 Raices Ahorro Pesos", "Super Ahorro Plus", "Lombard Renta en Pesos", "1810 Ahorro", "Pionero Money Market Dólar"];
+const TOP15V=[10949495185087.281, 10337060118503.6, 5733916358933.151, 4531452800580.51, 4266482634137.96, 3711098627153.97, 3470234345146.7603, 2244651645210.7803, 2203423892728.74, 2186433541863.09, 2117599070104.75, 1735431005586.4102, 1691681229607.03, 1642346289900.56, 1461569759531.79];
+const TIPOL=["Mercado de Dinero", "Renta Fija", "Renta Mixta", "Retorno Total", "PyMEs", "Renta Variable", "Otros", "Infraestructura", "RG900", "ASG"];
+const TIPOV=[74695838882797.14, 37214666680082.17, 6813703643542.83, 2555758709937.59, 2215743150976.15, 2019039595551.78, 1660624694729.1199, 1264978326925.18, 56482568706.58, 24819895704.64];
+const TIPOC=["#3266ad", "#5c9bd1", "#73726c", "#e8a838", "#639922", "#d85a30", "#7f77dd", "#b4b2a9", "#d4537e", "#1d9e75"];
+const GERL=["Galicia Asset Management", "Santander Asset Management G.F.C.I.", "Mercado Pago Asset Managemet", "Macro Fondos S.G.F.C.I.", "Balanz S.G.F.C.I.", "BBVA Asset Management Argentina", "Allaria Fondos Administrados S.G.F.C.I.", "Pellegrini", "Schroder", "ICBC Investments Argentina", "Industrial Asset Management S.G.F.C.I.", "Delta Asset Management", "Consultatio Asset Management S.G.F.C.I.", "Provinfondos", "Adcap Asset Management S.G.F.C.I."];
+const GERV=[18913652007746.09, 15887326492146.703, 11436648148625.592, 7870350980515.98, 6251894060961.62, 5663981768315.06, 5302418266384.25, 4589924240308.7, 4252552879270.64, 4062549717809.2207, 3663387289440.93, 3538736320364.31, 2943394135433.6, 2903122774277.66, 2863890058493.04];
+const TIPOS=["Mercado de Dinero", "Renta Fija", "Renta Mixta", "Renta Variable", "PyMEs", "Infraestructura", "Retorno Total", "ASG", "RG900"];
+const REND={"Mercado de Dinero": {"dia": [{"n": "MAF Liquidez", "v": 0.062}, {"n": "IAM Ahorro Pesos", "v": 0.06}, {"n": "SBS Ahorro Pesos", "v": 0.058}, {"n": "MAF Money Market", "v": 0.058}, {"n": "Fundcorp Liquidez", "v": 0.058}, {"n": "Unico Liquidez Pesos", "v": 0.056}, {"n": "1822 Raices Ahorro Pesos", "v": 0.055}, {"n": "Lombard Renta en Pesos", "v": 0.055}, {"n": "Crecer Liquidez", "v": 0.054}, {"n": "Delta Pesos", "v": 0.053}, {"n": "Premier Renta CP en Pesos", "v": 0.053}, {"n": "FBA Money Market Pesos", "v": 0.053}, {"n": "Pionero Pesos", "v": 0.052}, {"n": "Transatlantica Liquidez Pesos", "v": 0.052}, {"n": "Alpha Pesos", "v": 0.052}], "mes": [{"n": "MAF Liquidez", "v": 1.499}, {"n": "Lombard Renta en Pesos", "v": 1.403}, {"n": "Fundcorp Liquidez", "v": 1.399}, {"n": "Unico Liquidez Pesos", "v": 1.386}, {"n": "Premier Renta CP en Pesos", "v": 1.382}, {"n": "1822 Raices Ahorro Pesos", "v": 1.381}, {"n": "Champaquí Fondo Inmediato Plus", "v": 1.378}, {"n": "MAF Money Market", "v": 1.362}, {"n": "IAM Ahorro Pesos", "v": 1.361}, {"n": "Transatlantica Liquidez Pesos", "v": 1.36}, {"n": "SBS Ahorro Pesos", "v": 1.354}, {"n": "Champaquí Fondo Inmediato", "v": 1.325}, {"n": "Crecer Liquidez", "v": 1.32}, {"n": "Alpha Pesos", "v": 1.296}, {"n": "Puente Liquidez Pesos", "v": 1.296}], "anio": [{"n": "MAF Liquidez", "v": 24.4}, {"n": "Lombard Renta en Pesos", "v": 23.917}, {"n": "Champaquí Fondo Inmediato Plus", "v": 23.792}, {"n": "Fundcorp Liquidez", "v": 23.513}, {"n": "IAM Ahorro Pesos", "v": 23.366}, {"n": "1822 Raices Ahorro Pesos", "v": 23.357}, {"n": "Premier Renta CP en Pesos", "v": 22.975}, {"n": "Champaquí Fondo Inmediato", "v": 22.813}, {"n": "MAF Money Market", "v": 22.641}, {"n": "SBS Ahorro Pesos", "v": 22.423}, {"n": "Crecer Liquidez", "v": 22.344}, {"n": "Transatlantica Liquidez Pesos", "v": 22.112}, {"n": "Alpha Pesos", "v": 21.906}, {"n": "Balanz Capital Money Market", "v": 21.744}, {"n": "FBA Money Market Pesos", "v": 21.691}], "doce": [{"n": "MAF Liquidez", "v": 24.981}, {"n": "Lombard Renta en Pesos", "v": 24.516}, {"n": "Champaquí Fondo Inmediato Plus", "v": 24.298}, {"n": "Fundcorp Liquidez", "v": 24.098}, {"n": "IAM Ahorro Pesos", "v": 23.925}, {"n": "1822 Raices Ahorro Pesos", "v": 23.918}, {"n": "Premier Renta CP en Pesos", "v": 23.485}, {"n": "Champaquí Fondo Inmediato", "v": 23.277}, {"n": "MAF Money Market", "v": 23.163}, {"n": "SBS Ahorro Pesos", "v": 22.918}, {"n": "Crecer Liquidez", "v": 22.831}, {"n": "Transatlantica Liquidez Pesos", "v": 22.614}, {"n": "Alpha Pesos", "v": 22.378}, {"n": "Balanz Capital Money Market", "v": 22.239}, {"n": "FBA Money Market Pesos", "v": 22.212}]}, "Renta Fija": {"dia": [{"n": "Crecer Ahorro", "v": 0.01}, {"n": "Alpha Ahorro", "v": 0.006}, {"n": "Champaquí Ahorro Pesos", "v": 0.004}, {"n": "Crecer Renta Plus", "v": -0.001}, {"n": "Alpha Renta Fija Global", "v": -0.002}, {"n": "Alpha Renta Fija Global", "v": -0.002}, {"n": "Crecer Capital Dolares", "v": -0.002}, {"n": "Alpha Renta Fija Corporativa Dólar", "v": -0.003}, {"n": "Champaquí Renta Dólar", "v": -0.003}, {"n": "Crecer Renta Dólares", "v": -0.004}, {"n": "Alpha Renta Plus", "v": -0.005}, {"n": "Champaquí Renta Futura", "v": -0.005}, {"n": "Alpha Renta Cobertura", "v": -0.006}, {"n": "Champaquí Cobertura", "v": -0.007}, {"n": "Alpha Renta Fija Serie 7", "v": -0.007}], "mes": [{"n": "Crecer Renta Dólares", "v": 6.261}, {"n": "Alpha Renta Capital Dólar", "v": 4.877}, {"n": "Alpha Renta Capital Dólar", "v": 4.858}, {"n": "Alpha Renta Fija Serie 1", "v": 2.687}, {"n": "Alpha Renta Capital", "v": 2.543}, {"n": "Alpha Renta Cobertura", "v": 1.986}, {"n": "Alpha Renta Fija Serie 7", "v": 1.968}, {"n": "Crecer Renta Plus", "v": 1.751}, {"n": "Champaquí Ahorro Pesos", "v": 1.72}, {"n": "Alpha Ahorro", "v": 1.584}, {"n": "Champaquí Renta Pesos", "v": 1.578}, {"n": "Alpha Renta Plus", "v": 1.557}, {"n": "Champaquí Renta Plus", "v": 1.529}, {"n": "Crecer Ahorro", "v": 1.459}, {"n": "Champaquí Renta Futura", "v": 1.4}], "anio": [{"n": "Champaquí Cobertura", "v": 37.998}, {"n": "Champaquí Renta Futura", "v": 35.981}, {"n": "Alpha Renta Capital Pesos", "v": 33.706}, {"n": "Crecer Renta Plus", "v": 33.567}, {"n": "Champaquí Renta Pesos", "v": 33.227}, {"n": "Champaquí Ahorro Mixto", "v": 33.213}, {"n": "Alpha Renta Fija Serie 7", "v": 31.943}, {"n": "Alpha Planeamiento Conservador", "v": 29.373}, {"n": "Alpha Renta Plus", "v": 29.145}, {"n": "Champaquí Ahorro Pesos", "v": 28.273}, {"n": "Alpha Renta Fija Serie 4", "v": 27.947}, {"n": "Crecer Ahorro", "v": 27.779}, {"n": "Alpha Ahorro", "v": 27.72}, {"n": "Alpha Renta Capital", "v": 26.005}, {"n": "Champaquí Estratégico", "v": 20.684}], "doce": [{"n": "Champaquí Cobertura", "v": 36.844}, {"n": "Champaquí Renta Futura", "v": 35.635}, {"n": "Alpha Renta Fija Serie 7", "v": 33.368}, {"n": "Crecer Renta Plus", "v": 33.344}, {"n": "Champaquí Renta Pesos", "v": 33.15}, {"n": "Alpha Renta Capital Pesos", "v": 33.046}, {"n": "Champaquí Ahorro Mixto", "v": 32.594}, {"n": "Alpha Renta Plus", "v": 29.965}, {"n": "Alpha Planeamiento Conservador", "v": 29.845}, {"n": "Champaquí Ahorro Pesos", "v": 28.781}, {"n": "Alpha Ahorro", "v": 28.554}, {"n": "Crecer Ahorro", "v": 27.92}, {"n": "Alpha Renta Fija Serie 4", "v": 27.551}, {"n": "Alpha Renta Capital", "v": 25.917}, {"n": "Champaquí Estratégico", "v": 21.205}]}, "Renta Mixta": {"dia": [{"n": "Alpha Renta Balanceada Global", "v": -0.007}, {"n": "Alpha Retorno Total", "v": -0.01}, {"n": "Alpha Planeamiento Equilibrado", "v": -0.01}, {"n": "Alpha Planeamiento Dinamico", "v": -0.011}], "mes": [{"n": "Alpha Renta Balanceada Global", "v": 5.763}, {"n": "Alpha Planeamiento Dinamico", "v": 4.973}, {"n": "Alpha Planeamiento Equilibrado", "v": 2.559}, {"n": "Alpha Retorno Total", "v": 2.423}], "anio": [{"n": "Alpha Planeamiento Equilibrado", "v": 20.029}, {"n": "Alpha Renta Balanceada Global", "v": 10.673}, {"n": "Alpha Planeamiento Dinamico", "v": 7.65}, {"n": "Alpha Retorno Total", "v": 7.538}], "doce": [{"n": "Alpha Planeamiento Equilibrado", "v": 19.885}, {"n": "Alpha Renta Balanceada Global", "v": 10.124}, {"n": "Alpha Planeamiento Dinamico", "v": 6.682}, {"n": "Alpha Retorno Total", "v": 6.153}]}, "Renta Variable": {"dia": [{"n": "Alpha Acciones", "v": -0.007}, {"n": "Crecer Acciones", "v": -0.007}, {"n": "Champaquí Renta Variable", "v": -0.009}, {"n": "Alpha Mercosur", "v": -0.012}, {"n": "Alpha Mega", "v": -0.013}, {"n": "Alpha Latam", "v": -0.013}, {"n": "Alpha Latam", "v": -0.014}], "mes": [{"n": "Champaquí Renta Variable", "v": 12.92}, {"n": "Alpha Mega", "v": 11.509}, {"n": "Crecer Acciones", "v": 10.76}, {"n": "Alpha Acciones", "v": 10.656}, {"n": "Alpha Mercosur", "v": 6.801}, {"n": "Alpha Latam", "v": -7.052}, {"n": "Alpha Latam", "v": -7.074}], "anio": [{"n": "Alpha Mercosur", "v": -7.316}, {"n": "Alpha Latam", "v": -7.857}, {"n": "Alpha Latam", "v": -8.035}, {"n": "Alpha Acciones", "v": -12.755}, {"n": "Crecer Acciones", "v": -12.834}, {"n": "Champaquí Renta Variable", "v": -13.35}, {"n": "Alpha Mega", "v": -15.732}], "doce": [{"n": "Alpha Latam", "v": -8.003}, {"n": "Alpha Latam", "v": -8.183}, {"n": "Alpha Mercosur", "v": -8.794}, {"n": "Alpha Acciones", "v": -14.581}, {"n": "Crecer Acciones", "v": -14.722}, {"n": "Champaquí Renta Variable", "v": -15.18}, {"n": "Alpha Mega", "v": -17.831}]}, "PyMEs": {"dia": [{"n": "Alpha Abierto Pymes", "v": 0.037}, {"n": "Champaquí FCI Abierto Pymes", "v": 0.013}], "mes": [{"n": "Alpha Abierto Pymes", "v": 1.704}, {"n": "Champaquí FCI Abierto Pymes", "v": 0.691}], "anio": [{"n": "Champaquí FCI Abierto Pymes", "v": 29.537}, {"n": "Alpha Abierto Pymes", "v": 25.804}], "doce": [{"n": "Champaquí FCI Abierto Pymes", "v": 30.332}, {"n": "Alpha Abierto Pymes", "v": 26.308}]}, "Infraestructura": {"dia": [{"n": "Alpha Infraestructura", "v": -0.005}], "mes": [{"n": "Alpha Infraestructura", "v": 2.37}], "anio": [{"n": "Alpha Infraestructura", "v": 16.819}], "doce": [{"n": "Alpha Infraestructura", "v": 17.205}]}, "Retorno Total": {"dia": [], "mes": [], "anio": [], "doce": []}, "ASG": {"dia": [], "mes": [], "anio": [], "doce": []}, "RG900": {"dia": [], "mes": [], "anio": [], "doce": []}};
+const PNAMES={dia:'hoy',mes:'en el mes',anio:'en el año',doce:'en 12 meses'};
+const PLABELS={dia:'Var. del día (%)',mes:'Var. vs 31/mar (%)',anio:"Var. vs dic'25 (%)",doce:"Var. vs mar'25 (%)"};
+
+let cTipo=TIPOS[0],cPer='mes',rendChart=null;
+
+function pt(id,btn){['p-top15','p-tipo','p-ger'].forEach(p=>document.getElementById(p).classList.toggle('on',p===id));
+btn.parentElement.querySelectorAll('.tab').forEach(t=>t.classList.remove('on'));btn.classList.add('on');drawPat();}
+
+function drawPat(){
+if(document.getElementById('p-top15').classList.contains('on'))hbar('c-top15',TOP15L,TOP15V,TOP15V.map(()=>'#3266ad'),'Patrimonio');
+if(document.getElementById('p-tipo').classList.contains('on'))hbar('c-tipo',TIPOL,TIPOV,TIPOC,'Patrimonio');
+if(document.getElementById('p-ger').classList.contains('on'))hbar('c-ger',GERL,GERV,GERV.map(()=>'#3266ad'),'Patrimonio');}
+
+function buildChips(){document.getElementById('tipo-chips').innerHTML=TIPOS.map((t,i)=>`<button class="chip${i===0?' on':''}" onclick="sTipo('${t}',this)">${t}</button>`).join('');}
+
+function sTipo(t,btn){cTipo=t;document.querySelectorAll('.chip').forEach(c=>c.classList.remove('on'));btn.classList.add('on');drawRend();}
+function sp(p){cPer=p;document.querySelectorAll('.pbtn').forEach(b=>b.classList.toggle('on',b.textContent.toLowerCase().includes({dia:'hoy',mes:'mes',anio:'año',doce:'12'}[p])));drawRend();}
+
+function drawRend(){
+const d=REND[cTipo]||{};const items=[...(d[cPer]||[])];
+const warn=document.getElementById('warn');warn.style.display='none';
+document.getElementById('rl').textContent=`Top 15 — ${cTipo}`;
+document.getElementById('rs').textContent=`Mejores rendimientos ${PNAMES[cPer]}`;
+const display=[...items].sort((a,b)=>b.v-a.v);
+const wrap=document.getElementById('rendWrap');wrap.style.height=(display.length*40+70)+'px';
+const cv=document.getElementById('c-rend');cv.style.height=wrap.style.height;
+hbar('c-rend',display.map(x=>x.n),display.map(x=>x.v),display.map(x=>x.v>=0?'#3266ad':'#d85a30'),PLABELS[cPer]);}
+
+window.addEventListener('DOMContentLoaded',()=>{drawPat();buildChips();drawRend();});
+window.addEventListener('resize',()=>{drawPat();drawRend();});
+</script></body></html>
